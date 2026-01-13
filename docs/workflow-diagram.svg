@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+  <defs>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="segGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="segGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="segGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#43e97b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#38f9d7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="outputGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fa709a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#fee140;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="500" fill="#1a1a2e"/>
+
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" fill="#fff" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="bold">smplgen Sampling Workflow</text>
+
+  <!-- Source Audio Section -->
+  <rect x="30" y="60" width="840" height="120" rx="10" fill="#16213e" filter="url(#shadow)"/>
+  <text x="50" y="85" fill="#a0aec0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">SOURCE AUDIO</text>
+
+  <!-- Waveform visualization -->
+  <path d="M50 130
+    Q60 100, 70 130 Q80 160, 90 130 Q100 100, 110 130 Q120 150, 130 130
+    Q140 90, 150 130 Q160 170, 170 130 Q180 110, 190 130 Q200 140, 210 130
+    Q220 80, 230 130 Q240 180, 250 130 Q260 100, 270 130 Q280 150, 290 130
+    Q300 95, 310 130 Q320 165, 330 130 Q340 110, 350 130 Q360 145, 370 130
+    Q380 85, 390 130 Q400 175, 410 130 Q420 105, 430 130 Q440 155, 450 130
+    Q460 90, 470 130 Q480 170, 490 130 Q500 115, 510 130 Q520 140, 530 130
+    Q540 80, 550 130 Q560 180, 570 130 Q580 100, 590 130 Q600 155, 610 130
+    Q620 95, 630 130 Q640 165, 650 130 Q660 108, 670 130 Q680 148, 690 130
+    Q700 88, 710 130 Q720 172, 730 130 Q740 102, 750 130 Q760 152, 770 130
+    Q780 92, 790 130 Q800 168, 810 130 Q820 112, 830 130 Q840 142, 850 130"
+    stroke="url(#waveGrad)" stroke-width="3" fill="none"/>
+
+  <!-- Segment markers -->
+  <line x1="150" y1="95" x2="150" y2="165" stroke="#f5576c" stroke-width="2" stroke-dasharray="4"/>
+  <line x1="290" y1="95" x2="290" y2="165" stroke="#f5576c" stroke-width="2" stroke-dasharray="4"/>
+  <line x1="450" y1="95" x2="450" y2="165" stroke="#f5576c" stroke-width="2" stroke-dasharray="4"/>
+  <line x1="610" y1="95" x2="610" y2="165" stroke="#f5576c" stroke-width="2" stroke-dasharray="4"/>
+  <line x1="770" y1="95" x2="770" y2="165" stroke="#f5576c" stroke-width="2" stroke-dasharray="4"/>
+
+  <!-- Arrow down -->
+  <path d="M450 185 L450 210 L440 200 M450 210 L460 200" stroke="#667eea" stroke-width="3" fill="none"/>
+  <text x="470" y="200" fill="#667eea" font-family="system-ui, sans-serif" font-size="11">Analyze</text>
+
+  <!-- Detected Segments Section -->
+  <rect x="30" y="220" width="840" height="100" rx="10" fill="#16213e" filter="url(#shadow)"/>
+  <text x="50" y="245" fill="#a0aec0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">DETECTED SEGMENTS</text>
+
+  <!-- Segment boxes -->
+  <g transform="translate(60, 260)">
+    <rect width="120" height="50" rx="8" fill="url(#segGrad1)" filter="url(#shadow)"/>
+    <text x="60" y="20" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Seg 1</text>
+    <text x="60" y="35" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">128 BPM | Cm</text>
+  </g>
+  <g transform="translate(200, 260)">
+    <rect width="120" height="50" rx="8" fill="url(#segGrad2)" filter="url(#shadow)"/>
+    <text x="60" y="20" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Seg 2</text>
+    <text x="60" y="35" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">130 BPM | G#</text>
+  </g>
+  <g transform="translate(340, 260)">
+    <rect width="120" height="50" rx="8" fill="url(#segGrad3)" filter="url(#shadow)"/>
+    <text x="60" y="20" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Seg 3</text>
+    <text x="60" y="35" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">128 BPM | Cm</text>
+  </g>
+  <g transform="translate(480, 260)">
+    <rect width="120" height="50" rx="8" fill="url(#segGrad1)" filter="url(#shadow)"/>
+    <text x="60" y="20" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Seg 4</text>
+    <text x="60" y="35" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">126 BPM | Fm</text>
+  </g>
+  <g transform="translate(620, 260)">
+    <rect width="120" height="50" rx="8" fill="url(#segGrad2)" filter="url(#shadow)"/>
+    <text x="60" y="20" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">Seg 5</text>
+    <text x="60" y="35" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">128 BPM | Cm</text>
+  </g>
+  <text x="780" y="290" fill="#667eea" font-family="system-ui, sans-serif" font-size="20">...</text>
+
+  <!-- Arrow down -->
+  <path d="M450 325 L450 350 L440 340 M450 350 L460 340" stroke="#667eea" stroke-width="3" fill="none"/>
+  <text x="470" y="340" fill="#667eea" font-family="system-ui, sans-serif" font-size="11">Transform</text>
+
+  <!-- Variation Generation Section -->
+  <rect x="30" y="360" width="540" height="130" rx="10" fill="#16213e" filter="url(#shadow)"/>
+  <text x="50" y="385" fill="#a0aec0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">VARIATION ENGINE</text>
+
+  <!-- Transformation icons -->
+  <g transform="translate(60, 400)">
+    <rect width="140" height="35" rx="6" fill="#2d3748"/>
+    <text x="15" y="23" fill="#f5576c" font-family="system-ui, sans-serif" font-size="16">♪</text>
+    <text x="35" y="23" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Pitch Shift</text>
+    <text x="105" y="23" fill="#667eea" font-family="monospace" font-size="10">±12st</text>
+  </g>
+  <g transform="translate(60, 445)">
+    <rect width="140" height="35" rx="6" fill="#2d3748"/>
+    <text x="15" y="23" fill="#4facfe" font-family="system-ui, sans-serif" font-size="16">⏱</text>
+    <text x="35" y="23" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Tempo</text>
+    <text x="95" y="23" fill="#667eea" font-family="monospace" font-size="10">0.5-2x</text>
+  </g>
+  <g transform="translate(220, 400)">
+    <rect width="140" height="35" rx="6" fill="#2d3748"/>
+    <text x="15" y="23" fill="#43e97b" font-family="system-ui, sans-serif" font-size="16">↔</text>
+    <text x="35" y="23" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Reverse</text>
+  </g>
+  <g transform="translate(220, 445)">
+    <rect width="140" height="35" rx="6" fill="#2d3748"/>
+    <text x="15" y="23" fill="#fa709a" font-family="system-ui, sans-serif" font-size="16">+</text>
+    <text x="35" y="23" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Combine</text>
+    <text x="100" y="23" fill="#667eea" font-family="monospace" font-size="10">1-3 seg</text>
+  </g>
+
+  <!-- Combine visualization -->
+  <g transform="translate(380, 400)">
+    <rect x="0" y="0" width="35" height="25" rx="4" fill="url(#segGrad1)" opacity="0.8"/>
+    <text x="17" y="17" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="9">1</text>
+    <text x="42" y="17" fill="#667eea" font-family="system-ui, sans-serif" font-size="14">+</text>
+    <rect x="55" y="0" width="35" height="25" rx="4" fill="url(#segGrad3)" opacity="0.8"/>
+    <text x="72" y="17" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="9">3</text>
+    <text x="97" y="17" fill="#667eea" font-family="system-ui, sans-serif" font-size="14">=</text>
+    <rect x="110" y="0" width="60" height="25" rx="4" fill="url(#outputGrad)"/>
+    <text x="140" y="17" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="9">New!</text>
+  </g>
+
+  <!-- Arrow right -->
+  <path d="M575 425 L600 425 L590 415 M600 425 L590 435" stroke="#667eea" stroke-width="3" fill="none"/>
+
+  <!-- Output Section -->
+  <rect x="610" y="360" width="260" height="130" rx="10" fill="#16213e" filter="url(#shadow)"/>
+  <text x="630" y="385" fill="#a0aec0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">OUTPUT SAMPLES</text>
+
+  <!-- Output files -->
+  <g transform="translate(630, 400)">
+    <rect width="110" height="28" rx="5" fill="url(#outputGrad)" filter="url(#shadow)"/>
+    <text x="10" y="18" fill="#fff" font-family="monospace" font-size="9">sample_001.wav</text>
+  </g>
+  <g transform="translate(750, 400)">
+    <rect width="110" height="28" rx="5" fill="url(#outputGrad)" filter="url(#shadow)"/>
+    <text x="10" y="18" fill="#fff" font-family="monospace" font-size="9">sample_002.wav</text>
+  </g>
+  <g transform="translate(630, 435)">
+    <rect width="110" height="28" rx="5" fill="url(#outputGrad)" filter="url(#shadow)"/>
+    <text x="10" y="18" fill="#fff" font-family="monospace" font-size="9">sample_003.wav</text>
+  </g>
+  <g transform="translate(750, 435)">
+    <rect width="110" height="28" rx="5" fill="url(#outputGrad)" filter="url(#shadow)"/>
+    <text x="10" y="18" fill="#fff" font-family="monospace" font-size="9">sample_004.wav</text>
+  </g>
+  <text x="800" y="480" fill="#667eea" font-family="system-ui, sans-serif" font-size="14">... hundreds more</text>
+</svg>

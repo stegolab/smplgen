@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350">
+  <defs>
+    <linearGradient id="sourceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="targetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="350" fill="#1a1a2e"/>
+
+  <!-- Title -->
+  <text x="400" y="35" text-anchor="middle" fill="#fff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="bold">Smart Generation Mode</text>
+  <text x="400" y="55" text-anchor="middle" fill="#a0aec0" font-family="system-ui, sans-serif" font-size="12">Automatic pitch &amp; tempo matching with --bpm and --key flags</text>
+
+  <!-- Source Box -->
+  <rect x="50" y="80" width="250" height="200" rx="15" fill="#16213e" filter="url(#shadow)"/>
+  <rect x="50" y="80" width="250" height="40" rx="15" fill="url(#sourceGrad)"/>
+  <rect x="50" y="105" width="250" height="15" fill="url(#sourceGrad)"/>
+  <text x="175" y="107" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">SOURCE AUDIO</text>
+
+  <!-- Source waveform mini -->
+  <path d="M70 170 Q85 140, 100 170 Q115 200, 130 170 Q145 140, 160 170 Q175 195, 190 170 Q205 145, 220 170 Q235 200, 250 170 Q265 145, 280 170"
+    stroke="#667eea" stroke-width="2" fill="none" opacity="0.6"/>
+
+  <!-- Source stats -->
+  <g transform="translate(70, 210)">
+    <circle cx="12" cy="12" r="12" fill="#2d3748"/>
+    <text x="12" y="16" text-anchor="middle" fill="#4facfe" font-family="system-ui, sans-serif" font-size="10">♩</text>
+    <text x="35" y="16" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">98 BPM</text>
+  </g>
+  <g transform="translate(160, 210)">
+    <circle cx="12" cy="12" r="12" fill="#2d3748"/>
+    <text x="12" y="16" text-anchor="middle" fill="#43e97b" font-family="system-ui, sans-serif" font-size="10">♪</text>
+    <text x="35" y="16" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13">G major</text>
+  </g>
+
+  <!-- Detected label -->
+  <text x="175" y="265" text-anchor="middle" fill="#667eea" font-family="system-ui, sans-serif" font-size="10" font-style="italic">Auto-detected by librosa</text>
+
+  <!-- Arrow with transformation -->
+  <g transform="translate(320, 120)">
+    <!-- Arrow line -->
+    <path d="M0 60 L160 60" stroke="url(#arrowGrad)" stroke-width="4" filter="url(#glow)"/>
+    <polygon points="160,60 145,50 145,70" fill="#f5576c"/>
+
+    <!-- Transformation box -->
+    <rect x="30" y="10" width="100" height="100" rx="10" fill="#2d3748" filter="url(#shadow)"/>
+    <text x="80" y="35" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="11" font-weight="bold">TRANSFORM</text>
+
+    <text x="80" y="60" text-anchor="middle" fill="#4facfe" font-family="monospace" font-size="11">tempo × 1.43</text>
+    <text x="80" y="80" text-anchor="middle" fill="#f5576c" font-family="monospace" font-size="11">pitch -7 st</text>
+    <text x="80" y="98" text-anchor="middle" fill="#a0aec0" font-family="system-ui, sans-serif" font-size="9">(perfect 5th down)</text>
+  </g>
+
+  <!-- Target Box -->
+  <rect x="500" y="80" width="250" height="200" rx="15" fill="#16213e" filter="url(#shadow)"/>
+  <rect x="500" y="80" width="250" height="40" rx="15" fill="url(#targetGrad)"/>
+  <rect x="500" y="105" width="250" height="15" fill="url(#targetGrad)"/>
+  <text x="625" y="107" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">OUTPUT SAMPLE</text>
+
+  <!-- Target waveform mini (faster/different) -->
+  <path d="M520 170 Q530 145, 540 170 Q550 195, 560 170 Q570 145, 580 170 Q590 190, 600 170 Q610 150, 620 170 Q630 195, 640 170 Q650 145, 660 170 Q670 190, 680 170 Q690 150, 700 170 Q710 190, 720 170 Q730 150, 730 170"
+    stroke="#f5576c" stroke-width="2" fill="none" opacity="0.6"/>
+
+  <!-- Target stats -->
+  <g transform="translate(520, 210)">
+    <circle cx="12" cy="12" r="12" fill="#2d3748"/>
+    <text x="12" y="16" text-anchor="middle" fill="#4facfe" font-family="system-ui, sans-serif" font-size="10">♩</text>
+    <text x="35" y="16" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">140 BPM</text>
+  </g>
+  <g transform="translate(610, 210)">
+    <circle cx="12" cy="12" r="12" fill="#2d3748"/>
+    <text x="12" y="16" text-anchor="middle" fill="#43e97b" font-family="system-ui, sans-serif" font-size="10">♪</text>
+    <text x="35" y="16" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">C minor</text>
+  </g>
+
+  <!-- User specified label -->
+  <text x="625" y="265" text-anchor="middle" fill="#f5576c" font-family="system-ui, sans-serif" font-size="10" font-style="italic">User specified with --bpm --key</text>
+
+  <!-- Command line example -->
+  <rect x="100" y="300" width="600" height="35" rx="8" fill="#0d1117" filter="url(#shadow)"/>
+  <text x="120" y="322" fill="#7ee787" font-family="monospace" font-size="12">$</text>
+  <text x="135" y="322" fill="#e2e8f0" font-family="monospace" font-size="12">smplgen generate track.wav --bpm 140 --key Cm --limit 100</text>
+</svg>

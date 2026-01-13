@@ -6,72 +6,25 @@ Automatic sample generator from audio sources. Analyze audio files, detect music
 
 ## How It Works
 
+smplgen automates the classic sampling workflow used by producers like Daft Punk — automatically detecting musical segments from source audio, then generating hundreds of unique variations with pitch shifting, tempo adjustment, and more.
+
 <p align="center">
-  <img src="docs/sampling_image.png" alt="Sample Breakdown" width="600">
+  <img src="docs/workflow-diagram.svg" alt="smplgen Sampling Workflow" width="800">
 </p>
-
-smplgen automates the classic sampling workflow used by producers like Daft Punk:
-
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                            SOURCE AUDIO                                      │
-│  ████████████████████████████████████████████████████████████████████████   │
-│                                                                              │
-│     ↓ Analyze (onset detection, energy, tempo, key)                         │
-│                                                                              │
-│  ┌──────┐    ┌──────┐    ┌──────┐    ┌──────┐    ┌──────┐                   │
-│  │ Seg1 │    │ Seg2 │    │ Seg3 │    │ Seg4 │    │ Seg5 │    ...            │
-│  │ 2.4s │    │ 1.8s │    │ 3.2s │    │ 2.1s │    │ 1.5s │                   │
-│  │128bpm│    │128bpm│    │130bpm│    │128bpm│    │126bpm│                   │
-│  │ Cm   │    │ Cm   │    │ G#   │    │ Cm   │    │ Fm   │                   │
-│  └──────┘    └──────┘    └──────┘    └──────┘    └──────┘                   │
-└─────────────────────────────────────────────────────────────────────────────┘
-                                    │
-                                    ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                         VARIATION GENERATION                                 │
-│                                                                              │
-│   Select segments → Combine → Apply effects → Export                        │
-│                                                                              │
-│   ┌──────┐              ┌──────────────────┐         ┌──────────────────┐   │
-│   │ Seg1 │──────────────│    Pitch Shift   │         │   output_001.wav │   │
-│   └──────┘              │    +5 semitones  │────────▶│   (140 BPM, Cm)  │   │
-│                         │                  │         └──────────────────┘   │
-│   ┌──────┐ ┌──────┐     │   Tempo Adjust   │         ┌──────────────────┐   │
-│   │ Seg2 ├─┤ Seg4 │─────│    1.09x speed   │────────▶│   output_002.wav │   │
-│   └──────┘ └──────┘     │                  │         └──────────────────┘   │
-│                         │     Reverse      │         ┌──────────────────┐   │
-│   ┌──────┐              │    (optional)    │────────▶│   output_003.wav │   │
-│   │ Seg3 │──────────────│                  │         │   (reversed)     │   │
-│   └──────┘              └──────────────────┘         └──────────────────┘   │
-│                                                                              │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
 
 ### Pipeline Overview
 
-```
-┌───────────┐     ┌───────────┐     ┌───────────┐     ┌───────────┐
-│   INPUT   │     │  ANALYZE  │     │  GENERATE │     │   OUTPUT  │
-│           │     │           │     │           │     │           │
-│  audio.wav│────▶│• Onset    │────▶│• Combine  │────▶│ Hundreds  │
-│           │     │• Tempo    │     │• Pitch    │     │   of WAV  │
-│           │     │• Key      │     │• Tempo    │     │  samples  │
-│           │     │• Energy   │     │• Reverse  │     │           │
-└───────────┘     └───────────┘     └───────────┘     └───────────┘
-```
+<p align="center">
+  <img src="docs/pipeline-overview.svg" alt="Pipeline Overview" width="800">
+</p>
 
 ### Smart Generation (--bpm / --key)
 
-```
-Source: 98 BPM, G major          Target: 140 BPM, C minor
-┌─────────────────────┐          ┌─────────────────────┐
-│  ♩ = 98             │          │  ♩ = 140            │
-│  Key: G             │   ───▶   │  Key: Cm            │
-│                     │          │                     │
-│  tempo × 1.43       │          │  pitch -7 semitones │
-└─────────────────────┘          └─────────────────────┘
-```
+When you specify target BPM and/or key, smplgen automatically calculates the exact pitch and tempo adjustments needed:
+
+<p align="center">
+  <img src="docs/smart-generation.svg" alt="Smart Generation Mode" width="700">
+</p>
 
 ---
 

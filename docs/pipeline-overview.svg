@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200">
+  <defs>
+    <linearGradient id="inputGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="analyzeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="generateGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#43e97b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#38f9d7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="outputGradPipe" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fa709a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#fee140;stop-opacity:1" />
+    </linearGradient>
+    <filter id="boxShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="200" fill="#1a1a2e"/>
+
+  <!-- Step 1: INPUT -->
+  <g transform="translate(50, 30)">
+    <rect width="160" height="140" rx="12" fill="#16213e" filter="url(#boxShadow)"/>
+    <rect width="160" height="35" rx="12" fill="url(#inputGrad)"/>
+    <rect y="23" width="160" height="12" fill="url(#inputGrad)"/>
+    <text x="80" y="25" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">INPUT</text>
+
+    <!-- File icon -->
+    <rect x="55" y="55" width="50" height="60" rx="4" fill="#2d3748"/>
+    <path d="M75 55 L105 55 L105 115 L55 115 L55 70 Z" fill="#2d3748" stroke="#667eea" stroke-width="2"/>
+    <path d="M55 70 L75 70 L75 55" fill="none" stroke="#667eea" stroke-width="2"/>
+    <text x="80" y="95" text-anchor="middle" fill="#667eea" font-family="monospace" font-size="10">.wav</text>
+
+    <text x="80" y="140" text-anchor="middle" fill="#a0aec0" font-family="system-ui, sans-serif" font-size="10">audio.wav</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <path d="M220 100 L265 100" stroke="#667eea" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <polygon points="265,100 255,94 255,106" fill="#667eea"/>
+
+  <!-- Step 2: ANALYZE -->
+  <g transform="translate(275, 30)">
+    <rect width="160" height="140" rx="12" fill="#16213e" filter="url(#boxShadow)"/>
+    <rect width="160" height="35" rx="12" fill="url(#analyzeGrad)"/>
+    <rect y="23" width="160" height="12" fill="url(#analyzeGrad)"/>
+    <text x="80" y="25" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">ANALYZE</text>
+
+    <!-- Analysis items -->
+    <g transform="translate(20, 50)">
+      <circle cx="8" cy="8" r="6" fill="#4facfe"/>
+      <text x="20" y="12" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Onset Detection</text>
+    </g>
+    <g transform="translate(20, 72)">
+      <circle cx="8" cy="8" r="6" fill="#4facfe"/>
+      <text x="20" y="12" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Tempo (BPM)</text>
+    </g>
+    <g transform="translate(20, 94)">
+      <circle cx="8" cy="8" r="6" fill="#4facfe"/>
+      <text x="20" y="12" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Key Detection</text>
+    </g>
+    <g transform="translate(20, 116)">
+      <circle cx="8" cy="8" r="6" fill="#4facfe"/>
+      <text x="20" y="12" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Energy (RMS)</text>
+    </g>
+  </g>
+
+  <!-- Arrow 2 -->
+  <path d="M445 100 L490 100" stroke="#4facfe" stroke-width="3"/>
+  <polygon points="490,100 480,94 480,106" fill="#4facfe"/>
+
+  <!-- Step 3: GENERATE -->
+  <g transform="translate(500, 30)">
+    <rect width="160" height="140" rx="12" fill="#16213e" filter="url(#boxShadow)"/>
+    <rect width="160" height="35" rx="12" fill="url(#generateGrad)"/>
+    <rect y="23" width="160" height="12" fill="url(#generateGrad)"/>
+    <text x="80" y="25" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">GENERATE</text>
+
+    <!-- Generation items -->
+    <g transform="translate(20, 50)">
+      <circle cx="8" cy="8" r="6" fill="#43e97b"/>
+      <text x="20" y="12" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Combine Segs</text>
+    </g>
+    <g transform="translate(20, 72)">
+      <circle cx="8" cy="8" r="6" fill="#43e97b"/>
+      <text x="20" y="12" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Pitch Shift</text>
+    </g>
+    <g transform="translate(20, 94)">
+      <circle cx="8" cy="8" r="6" fill="#43e97b"/>
+      <text x="20" y="12" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Tempo Adjust</text>
+    </g>
+    <g transform="translate(20, 116)">
+      <circle cx="8" cy="8" r="6" fill="#43e97b"/>
+      <text x="20" y="12" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">Reverse</text>
+    </g>
+  </g>
+
+  <!-- Arrow 3 -->
+  <path d="M670 100 L715 100" stroke="#43e97b" stroke-width="3"/>
+  <polygon points="715,100 705,94 705,106" fill="#43e97b"/>
+
+  <!-- Step 4: OUTPUT -->
+  <g transform="translate(725, 30)">
+    <rect width="160" height="140" rx="12" fill="#16213e" filter="url(#boxShadow)"/>
+    <rect width="160" height="35" rx="12" fill="url(#outputGradPipe)"/>
+    <rect y="23" width="160" height="12" fill="url(#outputGradPipe)"/>
+    <text x="80" y="25" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="13" font-weight="bold">OUTPUT</text>
+
+    <!-- Output files stack -->
+    <rect x="45" y="50" width="70" height="20" rx="4" fill="#fa709a" opacity="0.4"/>
+    <rect x="50" y="55" width="70" height="20" rx="4" fill="#fa709a" opacity="0.6"/>
+    <rect x="55" y="60" width="70" height="20" rx="4" fill="#fa709a" opacity="0.8"/>
+    <rect x="60" y="65" width="70" height="20" rx="4" fill="url(#outputGradPipe)"/>
+    <text x="95" y="80" text-anchor="middle" fill="#fff" font-family="monospace" font-size="9">.wav</text>
+
+    <text x="80" y="105" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">Hundreds of</text>
+    <text x="80" y="120" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12" font-weight="bold">Samples</text>
+
+    <text x="80" y="140" text-anchor="middle" fill="#a0aec0" font-family="system-ui, sans-serif" font-size="10">./output/</text>
+  </g>
+</svg>
