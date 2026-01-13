@@ -2,6 +2,79 @@
 
 Automatic sample generator from audio sources. Analyze audio files, detect musical segments, and generate variations with intelligent pitch and tempo matching.
 
+---
+
+## How It Works
+
+<p align="center">
+  <img src="docs/sampling_image.png" alt="Sample Breakdown" width="600">
+</p>
+
+smplgen automates the classic sampling workflow used by producers like Daft Punk:
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            SOURCE AUDIO                                      │
+│  ████████████████████████████████████████████████████████████████████████   │
+│                                                                              │
+│     ↓ Analyze (onset detection, energy, tempo, key)                         │
+│                                                                              │
+│  ┌──────┐    ┌──────┐    ┌──────┐    ┌──────┐    ┌──────┐                   │
+│  │ Seg1 │    │ Seg2 │    │ Seg3 │    │ Seg4 │    │ Seg5 │    ...            │
+│  │ 2.4s │    │ 1.8s │    │ 3.2s │    │ 2.1s │    │ 1.5s │                   │
+│  │128bpm│    │128bpm│    │130bpm│    │128bpm│    │126bpm│                   │
+│  │ Cm   │    │ Cm   │    │ G#   │    │ Cm   │    │ Fm   │                   │
+│  └──────┘    └──────┘    └──────┘    └──────┘    └──────┘                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         VARIATION GENERATION                                 │
+│                                                                              │
+│   Select segments → Combine → Apply effects → Export                        │
+│                                                                              │
+│   ┌──────┐              ┌──────────────────┐         ┌──────────────────┐   │
+│   │ Seg1 │──────────────│    Pitch Shift   │         │   output_001.wav │   │
+│   └──────┘              │    +5 semitones  │────────▶│   (140 BPM, Cm)  │   │
+│                         │                  │         └──────────────────┘   │
+│   ┌──────┐ ┌──────┐     │   Tempo Adjust   │         ┌──────────────────┐   │
+│   │ Seg2 ├─┤ Seg4 │─────│    1.09x speed   │────────▶│   output_002.wav │   │
+│   └──────┘ └──────┘     │                  │         └──────────────────┘   │
+│                         │     Reverse      │         ┌──────────────────┐   │
+│   ┌──────┐              │    (optional)    │────────▶│   output_003.wav │   │
+│   │ Seg3 │──────────────│                  │         │   (reversed)     │   │
+│   └──────┘              └──────────────────┘         └──────────────────┘   │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+### Pipeline Overview
+
+```
+┌───────────┐     ┌───────────┐     ┌───────────┐     ┌───────────┐
+│   INPUT   │     │  ANALYZE  │     │  GENERATE │     │   OUTPUT  │
+│           │     │           │     │           │     │           │
+│  audio.wav│────▶│• Onset    │────▶│• Combine  │────▶│ Hundreds  │
+│           │     │• Tempo    │     │• Pitch    │     │   of WAV  │
+│           │     │• Key      │     │• Tempo    │     │  samples  │
+│           │     │• Energy   │     │• Reverse  │     │           │
+└───────────┘     └───────────┘     └───────────┘     └───────────┘
+```
+
+### Smart Generation (--bpm / --key)
+
+```
+Source: 98 BPM, G major          Target: 140 BPM, C minor
+┌─────────────────────┐          ┌─────────────────────┐
+│  ♩ = 98             │          │  ♩ = 140            │
+│  Key: G             │   ───▶   │  Key: Cm            │
+│                     │          │                     │
+│  tempo × 1.43       │          │  pitch -7 semitones │
+└─────────────────────┘          └─────────────────────┘
+```
+
+---
+
 ## Features
 
 - **Audio Segment Detection**: Automatically detects musical segments based on onset strength and energy changes (similar to scene detection for video)
